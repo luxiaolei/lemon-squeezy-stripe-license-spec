@@ -1,0 +1,4 @@
+id,status,license_key,activation_limit,activation_usage,created_at,expires_at,product_id,product_name,variant_id,variant_name,customer_id,customer_name,customer_email,order_id,store_id
+1001,active,38B1460A-5104-4067-A91D-77B872934D51,3,1,2026-06-15T10:00:00.000Z,,42,"MacApp Pro",10,"Lifetime",77,"Jane Doe",jane@example.com,9001,1
+1002,inactive,89C1460A-1111-4067-A91D-77B872934D99,5,0,2026-08-01T12:00:00.000Z,,42,"MacApp Pro",10,"Lifetime",78,"Bob Smith",bob@example.com,9002,1
+1003,disabled,00A1460A-2222-4067-A91D-77B872934D00,3,0,2026-09-10T09:30:00.000Z,,42,"MacApp Pro",10,"Lifetime",79,"Refunded User",refund@example.com,9003,1

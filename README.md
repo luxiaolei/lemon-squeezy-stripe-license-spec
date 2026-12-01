@@ -1,0 +1,72 @@
+# Lemon Squeezy `/v1/licenses/*` → Stripe Compatibility Specification & CSV Auditor
+
+> **2026-12-02 Migration Window Reference** — Exact schema specification, RFC-4180 CSV exporter validator, and live sandbox test suite for developers migrating shipped binaries/extensions off Lemon Squeezy without breaking existing license keys.
+
+## Why This Exists
+
+When Lemon Squeezy opens its migration path to Stripe Managed Payments (starting **2026-12-02**, leading up to **2027-03-31** full legacy cutoff), developers with shipped Chrome extensions, Figma plugins, Obsidian plugins, Raycast extensions, or desktop macOS apps hit an immediate protocol gap:
+
+Stripe Managed Payments does **not** expose Lemon Squeezy's legacy endpoints:
+- `POST /v1/licenses/activate`
+- `POST /v1/licenses/validate`
+- `POST /v1/licenses/deactivate`
+
+If existing client builds in the wild call `https://api.lemonsqueezy.com/v1/licenses/*`, shipping a rewritten Stripe entitlement SDK forces:
+1. Breaking legacy installations already on customer machines, or
+2. Waiting weeks through extension/app store review queues.
+
+## Exact Wire Contract (Lemon Squeezy v1 License API)
+
+### 1. Request Encoding
+Shipped SDKs typically send `application/x-www-form-urlencoded` (or JSON):
+
+| Endpoint | Required Fields | Optional Fields |
+|---|---|---|
+| `POST /v1/licenses/activate` | `license_key`, `instance_name` | — |
+| `POST /v1/licenses/validate` | `license_key` | `instance_id` |
+| `POST /v1/licenses/deactivate` | `license_key`, `instance_id` | — |
+
+### 2. Response JSON Envelope
+See [`types.ts`](./types.ts) for the complete TypeScript interfaces covering:
+- Top-level boolean flag (`activated` / `valid` / `deactivated`)
+- `error: string | null`
+- Nested `license_key` object (`id`, `status`, `key`, `activation_limit`, `activation_usage`, `created_at`, `expires_at`)
+- Nested `instance` object (`id` UUID, `name`, `created_at`)
+- `meta` object (`store_id`, `order_id`, `product_id`, `variant_id`, `customer_name`, `customer_email`, ...)
+
+## Quick Tools Included in This Spec Repo (MIT)
+
+### Validate & Audit Your Exported Lemon Squeezy CSV Offline
+Run cleanly with Node.js 18+ (zero dependencies, 100% offline — nothing leaves your machine):
+
+```bash
+node scripts/audit-ls-csv.mjs --file ./lemon-squeezy-licenses.csv
+```
+
+Checks RFC-4180 quote handling, detects `active` / `inactive` / `disabled` / `expired` distributions, flags `activation_usage > activation_limit` anomalies, and estimates Cloudflare KV storage footprint.
+
+### Test Live Stateless Compatibility Sandbox (`curl`)
+Verify your client integration against the live **SqueezyBridge** stateless sandbox right now:
+
+```bash
+bash scripts/test-sandbox.sh
+```
+
+Or run manually:
+```bash
+curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate \
+  -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
+```
+
+## Production Drop-In Worker & Managed Gateway
+
+Need the production **Cloudflare Worker + KV compatibility bridge** wired to Stripe Checkout (`Stripe-Signature` Web Crypto HMAC) & Polar.sh webhooks (auto-mint + automatic refund revocation + bulk KV CSV loader)?
+
+- **SqueezyBridge Landing & Live Architecture Docs**: https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge
+  - **`$39` One-Time Self-Hosted Kit**: Complete Cloudflare Worker TypeScript source + Wrangler deploy + RFC-4180 KV bulk importer
+  - **`$12/mo` Hosted Edge Gateway**: Zero-ops isolated tenant namespace (`/t/:tenant/v1/licenses/*`) + Bearer admin API
+- **Need Done-for-You Stripe Migration & Playwright Checkout QA?**
+  - **StoreGuard & FlowQA 24/7** (`$490` 48h Emergency Sprint · `$599/mo` · `$999/mo`): https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard
+
+---
+Built by **IntelliFin Limited** (Hong Kong). Also live on Chrome Web Store: [AdScope (Meta Ad Library Exporter)](https://chromewebstore.google.com/detail/adscope-%E2%80%94-meta-ad-library/jmigcgdcpoghgkbokfelloifipklndbf) & [ASINPulse (Amazon Bulk ASIN & Review Exporter)](https://chromewebstore.google.com/detail/asinpulse-%E2%80%94-amazon-bulk-a/gcjhpekakbcemolnbmplaaaankbhdmoi).
