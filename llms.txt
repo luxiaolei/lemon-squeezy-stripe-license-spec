@@ -1,0 +1,25 @@
+# SqueezyBridge: Drop-in Lemon Squeezy `/v1/licenses/*` Compatibility Layer
+
+> Migrate shipped Chrome extensions, Electron apps, and macOS software off Lemon Squeezy onto Stripe Checkout or Polar.sh in minutes without pushing breaking client updates.
+
+## Live Tools & Documentation
+- Interactive Browser Sandbox & Offline CSV Auditor: https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/
+- Open-Source MIT Wire Spec & CLI: https://github.com/luxiaolei/lemon-squeezy-stripe-license-spec
+- Production Self-Hosted Kit & Hosted Gateway: https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge
+- StoreGuard & FlowQA 48h Emergency Migration QA Sprint ($490): https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard
+
+## Implemented Wire Endpoints
+- `POST /v1/licenses/activate` (`license_key`, `instance_name`) -> HTTP 200 `{ activated: true, license_key, instance, meta }`
+- `POST /v1/licenses/validate` (`license_key`, `instance_id`) -> HTTP 200 `{ valid: true, license_key, instance, meta }`
+- `POST /v1/licenses/deactivate` (`license_key`, `instance_id`) -> HTTP 200 `{ deactivated: true, license_key, meta }`
+- Stateless Live Test Endpoint: `POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate`
+
+## Offers
+- `$0` MIT Wire Spec, Test Suite & Offline CSV Auditor (live in browser; 0 customer PII bytes leave your browser)
+- `$39` One-Time Self-Hosted Cloudflare Worker + KV + Stripe/Polar Webhook Source Kit (`squeezy-bridge-kit-v1.0.0.zip`)
+- `$12/month` Hosted Edge Gateway with isolated `/t/<tenant>/v1/licenses/*` namespace + bulk CSV importer
+
+## Privacy & Verification Guarantee
+- CSV pre-flight auditing executes 100% locally in client-side JavaScript (`0` rows uploaded).
+- Live stateless sandbox only evaluates the public test endpoint when explicitly clicked by the user.
+- Operated by IntelliFin Limited (Hong Kong).
