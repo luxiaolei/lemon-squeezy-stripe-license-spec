@@ -2,7 +2,7 @@
 
 Test the live compatibility sandbox in 5 seconds (drop-in URL swap for shipped apps):
 ```bash
-curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
+curl -s -X POST https://tools.intellifin.org/demo/v1/licenses/activate -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
 ```
 
 | Path | Setup Time | Price | Preserves Existing App Binaries? |
@@ -11,7 +11,7 @@ curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/de
 | **SqueezyBridge Managed Gateway** | ~2 min (isolated `/t/:tenant`) | **`$12/mo`** | Yes (zero Worker ops) |
 | Rewrite client SDK + App Store review | Weeks of review & broken v1 keys | Eng hours + churn | No |
 
-> **Live Browser Tools & Production Bridge**: [Interactive Wire Sandbox & Offline CSV Auditor](https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/) | [SqueezyBridge Worker Kit (`$39` / `$12mo`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge) | [Done-for-You 48h Migration Sprint (`$490`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard)
+> **Live Browser Tools & Production Bridge**: [Interactive Wire Sandbox & Offline CSV Auditor](https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/) | [SqueezyBridge Worker Kit (`$39` / `$12mo`)](https://tools.intellifin.org/squeezy-bridge) | [Done-for-You 48h Migration Sprint (`$490`)](https://tools.intellifin.org/storeguard)
 
 ## Why This Exists
 
@@ -65,7 +65,7 @@ bash scripts/test-sandbox.sh
 
 Or run manually:
 ```bash
-curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate \
+curl -s -X POST https://tools.intellifin.org/demo/v1/licenses/activate \
   -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
 ```
 
@@ -73,11 +73,11 @@ curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/de
 
 Need the production **Cloudflare Worker + KV compatibility bridge** wired to Stripe Checkout (`Stripe-Signature` Web Crypto HMAC) & Polar.sh webhooks (auto-mint + automatic refund revocation + bulk KV CSV loader)?
 
-- **SqueezyBridge Landing & Live Architecture Docs**: https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge
+- **SqueezyBridge Landing & Live Architecture Docs**: https://tools.intellifin.org/squeezy-bridge
   - **`$39` One-Time Self-Hosted Kit**: Complete Cloudflare Worker TypeScript source + Wrangler deploy + RFC-4180 KV bulk importer
   - **`$12/mo` Hosted Edge Gateway**: Zero-ops isolated tenant namespace (`/t/:tenant/v1/licenses/*`) + Bearer admin API
 - **Need Done-for-You Stripe Migration & Playwright Checkout QA?**
-  - **StoreGuard & FlowQA 24/7** (`$490` 48h Emergency Sprint · `$599/mo` · `$999/mo`): https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard
+  - **StoreGuard & FlowQA 24/7** (`$490` 48h Emergency Sprint · `$599/mo` · `$999/mo`): https://tools.intellifin.org/storeguard
 
 ---
 Built by **IntelliFin Limited** (Hong Kong). Also live on Chrome Web Store: [AdScope (Meta Ad Library Exporter)](https://chromewebstore.google.com/detail/adscope-%E2%80%94-meta-ad-library/jmigcgdcpoghgkbokfelloifipklndbf) & [ASINPulse (Amazon Bulk ASIN & Review Exporter)](https://chromewebstore.google.com/detail/asinpulse-%E2%80%94-amazon-bulk-a/gcjhpekakbcemolnbmplaaaankbhdmoi).
