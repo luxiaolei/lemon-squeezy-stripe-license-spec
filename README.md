@@ -11,7 +11,7 @@ curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/de
 | **SqueezyBridge Managed Gateway** | ~2 min (isolated `/t/:tenant`) | **`$12/mo`** | Yes (zero Worker ops) |
 | Rewrite client SDK + App Store review | Weeks of review & broken v1 keys | Eng hours + churn | No |
 
-> **Ready-to-deploy Cloudflare Worker + Stripe Webhook Bridge**: [SqueezyBridge Landing & Checkout](https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge) | [Done-for-You 48h Migration Sprint (`$490`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard)
+> **Live Browser Tools & Production Bridge**: [Interactive Wire Sandbox & Offline CSV Auditor](https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/) | [SqueezyBridge Worker Kit (`$39` / `$12mo`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge) | [Done-for-You 48h Migration Sprint (`$490`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard)
 
 ## Why This Exists
 
