@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE="https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses"
+BASE="https://tools.intellifin.org/demo/v1/licenses"
 KEY="38b1460a-5104-4067-a91d-77b872934d51"
 
 echo "1) Activate..."
