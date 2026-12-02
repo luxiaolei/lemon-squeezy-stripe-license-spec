@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SqueezyBridge Sandbox: Lemon Squeezy /v1/licenses/* to Stripe Bridge &amp; Offline CSV Auditor</title>
+  <style>
+    :root {
+      --paper: #f6f5f1;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --rule: #cbd5e1;
+      --cobalt: #1d4e89;
+      --cobalt-soft: #eff6ff;
+      --moss: #15803d;
+      --moss-bg: #f0fdf4;
+      --moss-rule: #bbf7d0;
+      --terminal: #0b1220;
+      --terminal-text: #e2e8f0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--rule); margin-bottom: 24px;
+    }
+    .brand { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--cobalt); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--rule); background: var(--white); color: var(--ink);
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--cobalt); border-color: var(--cobalt); color: #ffffff; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+    .hero {
+      background: var(--white); border: 1px solid var(--rule); border-top: 4px solid var(--cobalt);
+      border-radius: 12px; padding: 28px; margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-family: var(--mono);
+      font-size: 12px; font-weight: 700; color: var(--moss); background: var(--moss-bg);
+      border: 1px solid var(--moss-rule); margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15; }
+    .sub { margin: 0 0 18px; color: var(--slate); max-width: 78ch; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 22px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 10px; }
+    input, select, textarea {
+      width: 100%; margin-top: 4px; padding: 9px 11px; border-radius: 7px; border: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 13px; color: var(--ink); background: #fff;
+    }
+    pre {
+      margin: 14px 0 0; padding: 14px; border-radius: 8px; background: var(--terminal); color: var(--terminal-text);
+      font-family: var(--mono); font-size: 12px; overflow-x: auto; min-height: 160px; white-space: pre-wrap; word-break: break-word;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: var(--cobalt-soft); border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; }
+    .stat b { display: block; font-family: var(--mono); font-size: 18px; color: var(--cobalt); }
+    .stat span { font-size: 11px; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+    .cta-strip {
+      margin-top: 24px; background: var(--white); border: 1px solid var(--rule); border-radius: 12px;
+      padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">SQUEEZYBRIDGE &middot; WIRE COMPATIBILITY SANDBOX</div>
+      <div class="links">
+        <a class="btn btn-sm" href="https://github.com/luxiaolei/lemon-squeezy-stripe-license-spec" target="_blank" rel="noopener">MIT Spec &amp; CLI</a>
+        <a class="btn btn-primary btn-sm" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Get Worker Kit ($39 / $12mo)</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge">EXACT /v1/licenses/* WIRE PARITY</span>
+      <h1>Keep Hardcoded Lemon Squeezy Clients Working After Stripe Migration</h1>
+      <p class="sub">
+        Stripe Managed Payments does not expose <code>/v1/licenses/activate</code>, <code>/validate</code>, or <code>/deactivate</code>.
+        Test live edge JSON responses below or audit your Lemon Squeezy license export CSV 100% locally in browser memory (zero bytes leave your device).
+      </p>
+      <div class="row">
+        <a class="btn btn-primary" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Self-Hosted Kit ($39) / Hosted Gateway ($12/mo)</a>
+        <a class="btn" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard" target="_blank" rel="noopener">48h Migration &amp; QA Sprint ($490)</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Live Edge Wire Sandbox</h2>
+        <p class="muted">Hits <code>/demo/v1/licenses/*</code> live on Cloudflare Workers. Activation issues an <code>instance.id</code> automatically carried into Validate &amp; Deactivate.</p>
+
+        <label>Endpoint
+          <select id="endpoint-select">
+            <option value="activate">POST /demo/v1/licenses/activate</option>
+            <option value="validate">POST /demo/v1/licenses/validate</option>
+            <option value="deactivate">POST /demo/v1/licenses/deactivate</option>
+          </select>
+        </label>
+        <label>license_key
+          <input id="license-key" type="text" value="38b1460a-5104-4067-a91d-77b872934d51" />
+        </label>
+        <label>instance_name (used for activate)
+          <input id="instance-name" type="text" value="MacBook" />
+        </label>
+        <label>instance_id (optional for validate, required for deactivate)
+          <input id="instance-id" type="text" placeholder="Auto-filled after activate..." />
+        </label>
+
+        <div class="row">
+          <button id="send-sandbox-btn" class="btn btn-primary" type="button">Send Live Request</button>
+          <span id="sandbox-status" class="muted" style="margin: 8px 0 0;">Ready</span>
+        </div>
+        <pre id="sandbox-output">Click "Send Live Request" to inspect the exact Lemon Squeezy v1 response JSON.</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. Offline Lemon Squeezy CSV Auditor</h2>
+        <p class="muted">Zero uploads. Parses RFC-4180 quotes locally in JavaScript, summarizes key states, flags over-limit rows, and estimates Cloudflare KV storage.</p>
+
+        <div class="row" style="margin-top: 0; margin-bottom: 10px;">
+          <button id="load-sample-csv-btn" class="btn btn-sm btn-primary" type="button">Load Sample CSV</button>
+          <input id="csv-file-input" type="file" accept=".csv,.txt" style="width: auto; margin: 0; padding: 5px;" />
+        </div>
+        <textarea id="csv-input" rows="5" placeholder="Paste Lemon Squeezy licenses CSV export..."></textarea>
+
+        <div class="row">
+          <button id="audit-csv-btn" class="btn btn-primary" type="button">Run Local CSV Audit</button>
+        </div>
+
+        <div class="stats" id="csv-stats" style="display: none;">
+          <div class="stat"><b id="stat-total">0</b><span>Total Rows</span></div>
+          <div class="stat"><b id="stat-active">0</b><span>Active Keys</span></div>
+          <div class="stat"><b id="stat-kv">0 KB</b><span>Est. KV Size</span></div>
+        </div>
+        <pre id="csv-output">Click "Load Sample CSV" or drop your own Lemon Squeezy CSV export above.</pre>
+      </section>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <strong>Ready to deploy on your own Cloudflare Workers + Stripe account?</strong>
+        <div class="muted" style="margin: 2px 0 0;">Includes TypeScript Worker source, RFC-4180 KV bulk importer CLI, and HMAC Stripe/Polar webhooks.</div>
+      </div>
+      <a class="btn btn-primary" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Open SqueezyBridge Docs &amp; Checkout</a>
+    </div>
+  </div>
+
+  <script>
+    const BASE = "https://money-scout-cws-license.ab-claudecodegate.workers.dev";
+    const SAMPLE_CSV = [
+      "id,status,license_key,activation_limit,activation_usage,created_at,expires_at,product_id,product_name,variant_id,variant_name,customer_id,customer_name,customer_email,order_id,store_id",
+      '1001,active,38B1460A-5104-4067-A91D-77B872934D51,3,1,2026-06-15T10:00:00.000Z,,42,"MacApp Pro",10,"Lifetime",77,"Jane Doe",jane@example.com,9001,1',
+      '1002,inactive,89C1460A-1111-4067-A91D-77B872934D99,5,0,2026-08-01T12:00:00.000Z,,42,"MacApp Pro",10,"Lifetime",78,"Bob Smith",bob@example.com,9002,1',
+      '1003,disabled,00A1460A-2222-4067-A91D-77B872934D00,3,0,2026-09-10T09:30:00.000Z,,42,"MacApp Pro",10,"Lifetime",79,"Refunded User",refund@example.com,9003,1'
+    ].join("\n");
+
+    document.getElementById("send-sandbox-btn").addEventListener("click", async () => {
+      const action = document.getElementById("endpoint-select").value;
+      const key = document.getElementById("license-key").value.trim();
+      const name = document.getElementById("instance-name").value.trim();
+      const inst = document.getElementById("instance-id").value.trim();
+      const statusEl = document.getElementById("sandbox-status");
+      const outEl = document.getElementById("sandbox-output");
+
+      const params = new URLSearchParams();
+      params.set("license_key", key);
+      if (action === "activate") params.set("instance_name", name || "MacBook");
+      if (inst && (action === "validate" || action === "deactivate")) params.set("instance_id", inst);
+
+      statusEl.textContent = "Calling Cloudflare edge...";
+      try {
+        const res = await fetch(`${BASE}/demo/v1/licenses/${action}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
+        });
+        const data = await res.json();
+        statusEl.textContent = `HTTP ${res.status}`;
+        outEl.textContent = JSON.stringify(data, null, 2);
+        if (data?.instance?.id) {
+          document.getElementById("instance-id").value = data.instance.id;
+        }
+      } catch (err) {
+        statusEl.textContent = "Request failed";
+        outEl.textContent = String(err);
+      }
+    });
+
+    function parseCsvRows(csvText) {
+      const cleaned = csvText.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (cleaned[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += ch;
+          continue;
+        }
+        if (ch === '"') inQuotes = true;
+        else if (ch === ",") { row.push(field); field = ""; }
+        else if (ch === "\r" || ch === "\n") {
+          if (ch === "\r" && cleaned[i + 1] === "\n") i++;
+          row.push(field);
+          if (row.some((c) => c.length > 0)) rows.push(row);
+          row = []; field = "";
+        } else field += ch;
+      }
+      row.push(field);
+      if (row.some((c) => c.length > 0)) rows.push(row);
+      return rows;
+    }
+
+    function runAudit() {
+      const raw = document.getElementById("csv-input").value.trim();
+      const outEl = document.getElementById("csv-output");
+      if (!raw) { outEl.textContent = "Paste CSV content or load sample first."; return; }
+      const rows = parseCsvRows(raw);
+      if (rows.length < 2) { outEl.textContent = "CSV contains no data rows."; return; }
+      const headers = rows[0].map((h) => h.trim().toLowerCase());
+      const byStatus = { active: 0, inactive: 0, disabled: 0, expired: 0, other: 0 };
+      let missingKey = 0, overLimitCount = 0;
+      const products = new Set();
+      for (let i = 1; i < rows.length; i++) {
+        const rec = {};
+        headers.forEach((h, idx) => { rec[h] = (rows[i][idx] ?? "").trim(); });
+        const key = rec.license_key || rec.key || rec.code || "";
+        if (!key) { missingKey++; continue; }
+        const st = (rec.status || "inactive").toLowerCase();
+        if (st in byStatus) byStatus[st]++; else byStatus.other++;
+        const usage = Number(rec.activation_usage || rec.instances_count || 0);
+        const limit = Number(rec.activation_limit || rec.activations_limit || 0);
+        if (limit > 0 && usage > limit) overLimitCount++;
+        if (rec.product_name) products.add(rec.product_name);
+      }
+      const total = rows.length - 1;
+      const estKvKb = Math.max(1, Math.ceil((total * 420) / 1024));
+      document.getElementById("csv-stats").style.display = "grid";
+      document.getElementById("stat-total").textContent = String(total);
+      document.getElementById("stat-active").textContent = String(byStatus.active);
+      document.getElementById("stat-kv").textContent = `${estKvKb} KB`;
+      outEl.textContent = JSON.stringify({
+        totalRows: total,
+        missingKey,
+        byStatus,
+        overLimitCount,
+        distinctProducts: [...products],
+        estimatedKvFootprintKb: estKvKb
+      }, null, 2);
+    }
+
+    document.getElementById("load-sample-csv-btn").addEventListener("click", () => {
+      document.getElementById("csv-input").value = SAMPLE_CSV;
+      runAudit();
+    });
+    document.getElementById("audit-csv-btn").addEventListener("click", runAudit);
+    document.getElementById("csv-file-input").addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      document.getElementById("csv-input").value = await file.text();
+      runAudit();
+    });
+  </script>
+</body>
+</html>
