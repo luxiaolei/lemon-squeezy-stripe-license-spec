@@ -1,10 +1,21 @@
-# Lemon Squeezy `/v1/licenses/*` → Stripe Compatibility Specification & CSV Auditor
+# Lemon Squeezy `/v1/licenses/*` to Stripe Compatibility Spec & CSV Auditor
 
-> **2026-12-02 Migration Window Reference** — Exact schema specification, RFC-4180 CSV exporter validator, and live sandbox test suite for developers migrating shipped binaries/extensions off Lemon Squeezy without breaking existing license keys.
+Test the live compatibility sandbox in 5 seconds (drop-in URL swap for shipped apps):
+```bash
+curl -s -X POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
+```
+
+| Path | Setup Time | Price | Preserves Existing App Binaries? |
+|---|---|---|---|
+| **SqueezyBridge Self-Hosted Kit** | ~10 min (`wrangler deploy`) | **`$39` one-time** | Yes (exact `/v1/licenses/*` JSON) |
+| **SqueezyBridge Managed Gateway** | ~2 min (isolated `/t/:tenant`) | **`$12/mo`** | Yes (zero Worker ops) |
+| Rewrite client SDK + App Store review | Weeks of review & broken v1 keys | Eng hours + churn | No |
+
+> **Ready-to-deploy Cloudflare Worker + Stripe Webhook Bridge**: [SqueezyBridge Landing & Checkout](https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge) | [Done-for-You 48h Migration Sprint (`$490`)](https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard)
 
 ## Why This Exists
 
-When Lemon Squeezy opens its migration path to Stripe Managed Payments (starting **2026-12-02**, leading up to **2027-03-31** full legacy cutoff), developers with shipped Chrome extensions, Figma plugins, Obsidian plugins, Raycast extensions, or desktop macOS apps hit an immediate protocol gap:
+When teams migrate off Lemon Squeezy to Stripe Managed Payments (cutoff **2027-03-31**), developers with shipped Chrome extensions, Figma plugins, Obsidian plugins, Raycast extensions, or desktop macOS apps hit an immediate protocol gap:
 
 Stripe Managed Payments does **not** expose Lemon Squeezy's legacy endpoints:
 - `POST /v1/licenses/activate`
@@ -22,9 +33,9 @@ Shipped SDKs typically send `application/x-www-form-urlencoded` (or JSON):
 
 | Endpoint | Required Fields | Optional Fields |
 |---|---|---|
-| `POST /v1/licenses/activate` | `license_key`, `instance_name` | — |
+| `POST /v1/licenses/activate` | `license_key`, `instance_name` | - |
 | `POST /v1/licenses/validate` | `license_key` | `instance_id` |
-| `POST /v1/licenses/deactivate` | `license_key`, `instance_id` | — |
+| `POST /v1/licenses/deactivate` | `license_key`, `instance_id` | - |
 
 ### 2. Response JSON Envelope
 See [`types.ts`](./types.ts) for the complete TypeScript interfaces covering:
@@ -37,7 +48,7 @@ See [`types.ts`](./types.ts) for the complete TypeScript interfaces covering:
 ## Quick Tools Included in This Spec Repo (MIT)
 
 ### Validate & Audit Your Exported Lemon Squeezy CSV Offline
-Run cleanly with Node.js 18+ (zero dependencies, 100% offline — nothing leaves your machine):
+Run cleanly with Node.js 18+ (zero dependencies, 100% offline, nothing leaves your machine):
 
 ```bash
 node scripts/audit-ls-csv.mjs --file ./lemon-squeezy-licenses.csv
