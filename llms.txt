@@ -5,14 +5,14 @@
 ## Live Tools & Documentation
 - Interactive Browser Sandbox & Offline CSV Auditor: https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/
 - Open-Source MIT Wire Spec & CLI: https://github.com/luxiaolei/lemon-squeezy-stripe-license-spec
-- Production Self-Hosted Kit & Hosted Gateway: https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge
-- StoreGuard & FlowQA 48h Emergency Migration QA Sprint ($490): https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard
+- Production Self-Hosted Kit & Hosted Gateway: https://tools.intellifin.org/squeezy-bridge
+- StoreGuard & FlowQA 48h Emergency Migration QA Sprint ($490): https://tools.intellifin.org/storeguard
 
 ## Implemented Wire Endpoints
 - `POST /v1/licenses/activate` (`license_key`, `instance_name`) -> HTTP 200 `{ activated: true, license_key, instance, meta }`
 - `POST /v1/licenses/validate` (`license_key`, `instance_id`) -> HTTP 200 `{ valid: true, license_key, instance, meta }`
 - `POST /v1/licenses/deactivate` (`license_key`, `instance_id`) -> HTTP 200 `{ deactivated: true, license_key, meta }`
-- Stateless Live Test Endpoint: `POST https://money-scout-cws-license.ab-claudecodegate.workers.dev/demo/v1/licenses/activate`
+- Stateless Live Test Endpoint: `POST https://tools.intellifin.org/demo/v1/licenses/activate`
 
 ## Offers
 - `$0` MIT Wire Spec, Test Suite & Offline CSV Auditor (live in browser; 0 customer PII bytes leave your browser)
