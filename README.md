@@ -1,5 +1,11 @@
 # Lemon Squeezy `/v1/licenses/*` to Stripe Compatibility Spec & CSV Auditor
 
+<p align="center">
+  <a href="https://huggingface.co/spaces/XiaoleiLu/squeezybridge-license-sandbox"><img src="./assets/squeezy_preview.gif" alt="SqueezyBridge Edge Compatibility Demo" width="760" /></a>
+</p>
+
+**Try Interactive Browser Sandbox**: [**Hugging Face Space Sandbox**](https://huggingface.co/spaces/XiaoleiLu/squeezybridge-license-sandbox) ([Direct Static App](https://xiaoleilu-squeezybridge-license-sandbox.static.hf.space/) | [GitHub Pages Mirror](https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/)) · [**Production Worker Kit (`$39` / `$12mo`)**](https://tools.intellifin.org/squeezy-bridge) · [Architecture vs. DIY Guide](https://notes.intellifin.org/alternatives/squeezybridge-vs-diy-stripe-licenses/)
+
 Test the live compatibility sandbox in 5 seconds (drop-in URL swap for shipped apps):
 ```bash
 curl -s -X POST https://tools.intellifin.org/demo/v1/licenses/activate -d "license_key=38b1460a-5104-4067-a91d-77b872934d51&instance_name=MacBook"
