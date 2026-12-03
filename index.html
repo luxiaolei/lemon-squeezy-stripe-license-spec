@@ -20,7 +20,7 @@
       "url": "https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/",
       "sameAs": [
         "https://github.com/luxiaolei/lemon-squeezy-stripe-license-spec",
-        "https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge"
+        "https://tools.intellifin.org/squeezy-bridge"
       ],
       "description": "Drop-in Cloudflare Worker and KV protocol bridge implementing Lemon Squeezy /v1/licenses/activate, validate, and deactivate endpoints backed by Stripe Checkout or Polar.sh webhooks, paired with a zero-upload browser CSV auditor.",
       "offers": [
@@ -36,14 +36,14 @@
           "price": "39.00",
           "priceCurrency": "USD",
           "name": "Self-Hosted Cloudflare Worker & CSV Migration Kit",
-          "url": "https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge"
+          "url": "https://tools.intellifin.org/squeezy-bridge"
         },
         {
           "@type": "Offer",
           "price": "12.00",
           "priceCurrency": "USD",
           "name": "Hosted Edge Gateway (Monthly)",
-          "url": "https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge"
+          "url": "https://tools.intellifin.org/squeezy-bridge"
         }
       ]
     }
@@ -136,7 +136,7 @@
       <div class="brand">SQUEEZYBRIDGE &middot; WIRE COMPATIBILITY SANDBOX</div>
       <div class="links">
         <a class="btn btn-sm" href="https://github.com/luxiaolei/lemon-squeezy-stripe-license-spec" target="_blank" rel="noopener">MIT Spec &amp; CLI</a>
-        <a class="btn btn-primary btn-sm" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Get Worker Kit ($39 / $12mo)</a>
+        <a class="btn btn-primary btn-sm" href="https://tools.intellifin.org/squeezy-bridge" target="_blank" rel="noopener">Get Worker Kit ($39 / $12mo)</a>
       </div>
     </div>
 
@@ -148,8 +148,8 @@
         Test live edge JSON responses below or audit your Lemon Squeezy license export CSV 100% locally in browser memory (zero bytes leave your device).
       </p>
       <div class="row">
-        <a class="btn btn-primary" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Self-Hosted Kit ($39) / Hosted Gateway ($12/mo)</a>
-        <a class="btn" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/storeguard" target="_blank" rel="noopener">48h Migration &amp; QA Sprint ($490)</a>
+        <a class="btn btn-primary" href="https://tools.intellifin.org/squeezy-bridge" target="_blank" rel="noopener">Self-Hosted Kit ($39) / Hosted Gateway ($12/mo)</a>
+        <a class="btn" href="https://tools.intellifin.org/storeguard" target="_blank" rel="noopener">48h Migration &amp; QA Sprint ($490)</a>
       </div>
     </section>
 
@@ -210,12 +210,12 @@
         <strong>Ready to deploy on your own Cloudflare Workers + Stripe account?</strong>
         <div class="muted" style="margin: 2px 0 0;">Includes TypeScript Worker source, RFC-4180 KV bulk importer CLI, and HMAC Stripe/Polar webhooks.</div>
       </div>
-      <a class="btn btn-primary" href="https://money-scout-cws-license.ab-claudecodegate.workers.dev/squeezy-bridge" target="_blank" rel="noopener">Open SqueezyBridge Docs &amp; Checkout</a>
+      <a class="btn btn-primary" href="https://tools.intellifin.org/squeezy-bridge" target="_blank" rel="noopener">Open SqueezyBridge Docs &amp; Checkout</a>
     </div>
   </div>
 
   <script>
-    const BASE = "https://money-scout-cws-license.ab-claudecodegate.workers.dev";
+    const BASE = "https://tools.intellifin.org";
     const SAMPLE_CSV = [
       "id,status,license_key,activation_limit,activation_usage,created_at,expires_at,product_id,product_name,variant_id,variant_name,customer_id,customer_name,customer_email,order_id,store_id",
       '1001,active,38B1460A-5104-4067-A91D-77B872934D51,3,1,2026-06-15T10:00:00.000Z,,42,"MacApp Pro",10,"Lifetime",77,"Jane Doe",jane@example.com,9001,1',
