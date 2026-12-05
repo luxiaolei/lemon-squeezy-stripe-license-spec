@@ -1,5 +1,7 @@
 # Lemon Squeezy `/v1/licenses/*` to Stripe Compatibility Spec & CSV Auditor
 
+> Need a drop-in Cloudflare Worker + KV bridge for `/v1/licenses/*` without rewriting shipped apps or paying $59-$249/mo SaaS? Test the free live sandbox below, or get the $39 one-time self-hosted kit / $12/mo gateway at https://tools.intellifin.org/squeezy-bridge
+
 <p align="center">
   <a href="https://huggingface.co/spaces/XiaoleiLu/squeezybridge-license-sandbox"><img src="./assets/squeezy_preview.gif" alt="SqueezyBridge Edge Compatibility Demo" width="760" /></a>
 </p>
